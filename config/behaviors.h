@@ -10,6 +10,7 @@
 #define REQ_P_IDLE_UROB 150
 #define TT_HRM_SHIFT 100
 
+#define TT_HRM_SHIFT 110
 / {
     behaviors {
         #ifndef STM
