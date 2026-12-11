@@ -7,8 +7,8 @@
 #define BASE_1_RIGHT       &kp Y         &kp U        &kp I      &kp O      &kp P
 #define BASE_2_RIGHT       &kp H         HRMR3(J,     K,         L)         &qot_smi
 #define BASE_3_RIGHT       N_MEH         &kp M        &cma_lprn  &dot_rprn  &sls_ent
-#define BASE_THUMB_RIGHT_2 &lt NAV SPACE &lt MSE DEL
-#define BASE_THUMB_RIGHT_3 &lt MSE RETURN  &lt NAV SPACE  &lt MED DEL
+#define BASE_THUMB_RIGHT_2 &ltf NAV SPACE &lt MSE DEL
+#define BASE_THUMB_RIGHT_3 &lt MSE RETURN  &ltf NAV SPACE  &lt MED DEL
 
 #define MED_1_LEFT         &none      &none        &none        &none      &none
 #define MED_2_LEFT         &kp C_PREV &kp C_VOL_DN &kp C_VOL_UP &kp C_NEXT &none

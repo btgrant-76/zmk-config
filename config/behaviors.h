@@ -8,9 +8,11 @@
 #define TT_UROB 280
 #define QTT_UROB 175
 #define REQ_P_IDLE_UROB 150
-#define TT_HRM_SHIFT 100
 
+// others
 #define TT_HRM_SHIFT 110
+#define TT_FAST_THUMB 145
+
 / {
     behaviors {
         #ifndef STM
@@ -29,6 +31,14 @@
             #binding-cells = <2>;
             flavor = "balanced";
             tapping-term-ms = <TT_UROB>;
+            quick-tap-ms = <QTT_UROB>;
+            bindings = <&mo>, <&kp>;
+        };
+        ltf: layer_tap_fast_tt {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <TT_FAST_THUMB>;
             quick-tap-ms = <QTT_UROB>;
             bindings = <&mo>, <&kp>;
         };
