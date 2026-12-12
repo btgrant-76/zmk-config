@@ -10,7 +10,11 @@
 #define REQ_P_IDLE_UROB 150
 
 // others
-#define TT_HRM_SHIFT 110
+/* originally 100 and then up to 110. But this is a tap-preferred behavior.
+So, when both the lower-cased `j` and the other letter register, it's probably because the tap term hasn't elapsed.
+Dialing it down a bit more to see if reducing the tap term gets us where we want to be.
+*/
+#define TT_HRM_SHIFT 85
 #define TT_FAST_THUMB 145
 
 / {
