@@ -236,7 +236,7 @@
 
             // quotes
             quote_ins_ls            { sequence = <Q I>;   bindings = <&pair_insert SQT SQT>; };
-            dquote_ins_ls           { sequence = <D Q I>; bindings = <&pair_insert DQT DQT>; };
+            dquote_ins_ls           { sequence = <D I>; bindings = <&pair_insert DQT DQT>; };
 
             // HTML tags
             /* ZMK 0.4 memory savings */
