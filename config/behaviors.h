@@ -117,6 +117,18 @@ Dialing it down a bit more to see if reducing the tap term gets us where we want
         /* TAP HOLDS END */
 
         /* MOD-MORPHS BEGIN */
+        /*
+          TODO update this allow for Ctrl+Alt+Z to send Ctrl+Z as I did with QMK. This will help with suspending Claude Code with Ctrl+Z
+          https://v0-3-branch.zmk.dev/docs/keymaps/behaviors/mod-morph#trigger-conditions-with-multiple-modifiers
+
+          At the same time, clean up any mod-morphs that are not being used or have unnecessary comments.
+
+          TODO Take a look at these ones that don't work:  cma_lbkt: comma_to_left_bracket
+            If I can't get it working, take it to the ZMK server
+            How do the ones on the NUM layer work?  I don't see any mods on them.
+        */
+// [({
+// ])}
         z_esc: z_to_esc {
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
@@ -129,13 +141,13 @@ Dialing it down a bit more to see if reducing the tap term gets us where we want
             bindings = <SLS_HYPR> /*<SLS_SHIFT>*/, <&kp RETURN>;
             mods = <(MOD_LCTL)>;
         };
-        cma_lbkt: comma_to_left_bracket { // this does not work :(
+        cma_lbkt: cma_lbkt /* comma_to_left_bracket */ { // this does not work :(
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
-            bindings = <&kp LPAR>, <&kp RPAR>;
+            bindings = <&kp LPAR>, <&kp LBKT>;
             mods = <(MOD_LALT|MOD_RALT)>;
         };
-        cma_lprn: comma_left_paren {
+        cma_lprn: cma_lprn /* comma_left_paren */ {
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp COMMA>, <&cma_lbkt>;
