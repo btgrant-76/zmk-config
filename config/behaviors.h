@@ -127,8 +127,6 @@ Dialing it down a bit more to see if reducing the tap term gets us where we want
             If I can't get it working, take it to the ZMK server
             How do the ones on the NUM layer work?  I don't see any mods on them.
         */
-// [({
-// ])}
         z_esc: z_to_esc {
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
@@ -177,6 +175,21 @@ Dialing it down a bit more to see if reducing the tap term gets us where we want
             bindings = <&hrmr RCTRL SQT>, <&kp SEMI>;
             mods = <(MOD_LCTL|MOD_RCTL)>;
         };
+
+        // copy-paste from the ZMK docs
+        morph_BC: morph_BC {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp B>, <&kp C>;
+            mods = <(MOD_LCTL|MOD_RCTL)>;
+        };
+        morph_ABC: morph_ABC {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp A>, <&morph_BC>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        // copy-paste end
 
         /** NUMPAD MORPHS BEGIN **/
         grv_slsh: grave_to_slash {

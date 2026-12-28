@@ -1,5 +1,5 @@
 #define BASE_1_LEFT        &kp Q         &kp W        &kp E      &kp R      &kp T
-#define BASE_2_LEFT        HRML(A,       S,           D,         F)         &lt MSE G
+#define BASE_2_LEFT        HRML(/* A */ &morph_ABC,       S,           D,         F)         &lt MSE G
 #define BASE_3_LEFT        &z_esc        &kp X        &kp C      &kp V      B_MEH
 #define BASE_THUMB_LEFT_3  &lt FUN TAB   &lt NUM BSPC &lt MSE ESC
 #define BASE_THUMB_LEFT_2  &lt MSE TAB   &lt NUM BSPC
