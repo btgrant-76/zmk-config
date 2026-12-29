@@ -128,21 +128,25 @@ Dialing it down a bit more to see if reducing the tap term gets us where we want
             How do the ones on the NUM layer work?  I don't see any mods on them.
         */
 
-        // copy-paste from the ZMK docs
-        // it works, but the Shift from morph_EBC carries over to morph_BC which doesn't
-        morph_BC: morph_BC {
+        /*
+        COPY-PASTE FROM THE ZMK DOCS
+        moved from A to E to avoid homerow mods
+        */
+        morph_FG: morph_FG {
+            // instead of sending `g`, `G` when Shift and Ctrl are held
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
-            bindings = <&kp B>, <&kp C>;
+            bindings = <&kp F>, <&kp G>;
             mods = <(MOD_LCTL|MOD_RCTL)>;
         };
-        morph_EBC: morph_EBC {
+        morph_EFG: morph_EFG {
+            // sends `e` unmodified and `f` with shift
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
-            bindings = <&kp E>, <&morph_BC>;
+            bindings = <&kp E>, <&morph_FG>;
             mods = <(MOD_LSFT|MOD_RSFT)>;
         };
-        // copy-paste end
+        // COPY-PASTE END
 
         // troubleshooting begin
         cma_lbkt: cma_lbkt {
