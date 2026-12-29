@@ -127,34 +127,70 @@ Dialing it down a bit more to see if reducing the tap term gets us where we want
             If I can't get it working, take it to the ZMK server
             How do the ones on the NUM layer work?  I don't see any mods on them.
         */
+
+        // copy-paste from the ZMK docs
+        // it works, but the Shift from morph_EBC carries over to morph_BC which doesn't
+        morph_BC: morph_BC {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp B>, <&kp C>;
+            mods = <(MOD_LCTL|MOD_RCTL)>;
+        };
+        morph_EBC: morph_EBC {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp E>, <&morph_BC>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        // copy-paste end
+
+        // troubleshooting begin
+        cma_lbkt: cma_lbkt {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp LPAR>, <&kp LBKT>;
+//             mods = <(MOD_LALT|MOD_RALT|MOD_LGUI|MOD_RGUI|MOD_LSFT|MOD_RSFT)>;
+            mods = <(MOD_LALT|MOD_RALT|MOD_LGUI|MOD_RGUI)>;
+        };
+        cma_lprn: cma_lprn { // this one goes in the keymap
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp COMMA>, <&cma_lbkt>;
+//             mods = <(MOD_LCTL)>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        dot_rbkt: dot_rbkt {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp RPAR>, <&kp RBKT>;
+//             mods = <(MOD_LALT|MOD_RALT|MOD_LGUI|MOD_RGUI|MOD_LSFT|MOD_RSFT)>;
+            mods = <(MOD_LALT|MOD_RALT|MOD_LGUI|MOD_RGUI)>;
+        };
+        dot_rprn: dot_rprn { // this one goes in the keymap
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp DOT>, <&dot_rbkt>;
+//             mods = <(MOD_LCTL)>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        // troubleshooting end
+
         z_esc: z_to_esc {
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
-            bindings = <Z_HYPR> /*<Z_SHIFT>*/, <&kp ESC>;
+            bindings = <Z_HYPR>, <&kp ESC>;
             mods = <(MOD_RCTL)>;
         };
         sls_ent: slash_to_enter {
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
-            bindings = <SLS_HYPR> /*<SLS_SHIFT>*/, <&kp RETURN>;
+            bindings = <SLS_HYPR>, <&kp RETURN>;
             mods = <(MOD_LCTL)>;
-        };
-        cma_lbkt: cma_lbkt /* comma_to_left_bracket */ { // this does not work :(
-            compatible = "zmk,behavior-mod-morph";
-            #binding-cells = <0>;
-            bindings = <&kp LPAR>, <&kp LBKT>;
-            mods = <(MOD_LALT|MOD_RALT)>;
-        };
-        cma_lprn: cma_lprn /* comma_left_paren */ {
-            compatible = "zmk,behavior-mod-morph";
-            #binding-cells = <0>;
-            bindings = <&kp COMMA>, <&cma_lbkt>;
-            mods = <(MOD_LCTL|MOD_RCTL)>;
         };
         lbkt_par: left_bracket_to_paren {
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
-            bindings = <&kp LBKT>, <&kp LPAR>;
+            bindings = <&kp LBKT>, <&kp B>;
             mods = <(MOD_LCTL|MOD_RCTL)>;
         };
         rbkt_par: right_bracket_to_paren {
@@ -163,33 +199,12 @@ Dialing it down a bit more to see if reducing the tap term gets us where we want
             bindings = <&kp RBKT>, <&kp RPAR>;
             mods = <(MOD_LCTL|MOD_RCTL)>;
         };
-        dot_rprn: dot_right_paren {
-            compatible = "zmk,behavior-mod-morph";
-            #binding-cells = <0>;
-            bindings = <&kp DOT>, <&kp RPAR>;
-            mods = <(MOD_LCTL)>;
-        };
         qot_smi: quote_to_semicolon {
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&hrmr RCTRL SQT>, <&kp SEMI>;
             mods = <(MOD_LCTL|MOD_RCTL)>;
         };
-
-        // copy-paste from the ZMK docs
-        morph_BC: morph_BC {
-            compatible = "zmk,behavior-mod-morph";
-            #binding-cells = <0>;
-            bindings = <&kp B>, <&kp C>;
-            mods = <(MOD_LCTL|MOD_RCTL)>;
-        };
-        morph_ABC: morph_ABC {
-            compatible = "zmk,behavior-mod-morph";
-            #binding-cells = <0>;
-            bindings = <&kp A>, <&morph_BC>;
-            mods = <(MOD_LSFT|MOD_RSFT)>;
-        };
-        // copy-paste end
 
         /** NUMPAD MORPHS BEGIN **/
         grv_slsh: grave_to_slash {
