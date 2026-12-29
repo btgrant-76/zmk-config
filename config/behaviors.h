@@ -148,36 +148,34 @@ Dialing it down a bit more to see if reducing the tap term gets us where we want
         };
         // COPY-PASTE END
 
-        // troubleshooting begin
+        // TROUBLESHOOTING BEGIN
         cma_lbkt: cma_lbkt {
+            // Alt is released before sending `[` but Ctrl remains held until it's released.
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp LPAR>, <&kp LBKT>;
-//             mods = <(MOD_LALT|MOD_RALT|MOD_LGUI|MOD_RGUI|MOD_LSFT|MOD_RSFT)>;
-            mods = <(MOD_LALT|MOD_RALT|MOD_LGUI|MOD_RGUI)>;
+            mods = <(MOD_LALT)>;
         };
-        cma_lprn: cma_lprn { // this one goes in the keymap
+        cma_lprn: cma_lprn {
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp COMMA>, <&cma_lbkt>;
-//             mods = <(MOD_LCTL)>;
-            mods = <(MOD_LSFT|MOD_RSFT)>;
+            mods = <(MOD_LCTL)>;
         };
         dot_rbkt: dot_rbkt {
+            // Alt is released before sending `]` but Ctrl remains held until it's released.
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp RPAR>, <&kp RBKT>;
-//             mods = <(MOD_LALT|MOD_RALT|MOD_LGUI|MOD_RGUI|MOD_LSFT|MOD_RSFT)>;
-            mods = <(MOD_LALT|MOD_RALT|MOD_LGUI|MOD_RGUI)>;
+            mods = <(MOD_LALT)>;
         };
-        dot_rprn: dot_rprn { // this one goes in the keymap
+        dot_rprn: dot_rprn {
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp DOT>, <&dot_rbkt>;
-//             mods = <(MOD_LCTL)>;
-            mods = <(MOD_LSFT|MOD_RSFT)>;
+            mods = <(MOD_LCTL)>;
         };
-        // troubleshooting end
+        // TROUBLESHOOTING END
 
         z_esc: z_to_esc {
             compatible = "zmk,behavior-mod-morph";
